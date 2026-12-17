@@ -1,0 +1,27 @@
+---
+// src/components/Hero.astro
+import { profile } from '../data/profile';
+import DeskScene from './DeskScene.astro';
+---
+
+<header class="hero">
+  <div class="hero-top">
+    <p class="hero-greeting enter" style="--d: 100ms">{profile.greeting}</p>
+    <h1 class="hero-name enter" style="--d: 220ms">{profile.name}</h1>
+    <p class="hero-role enter" style="--d: 340ms">{profile.role}</p>
+    <p class="hero-lede enter" style="--d: 440ms">{profile.lede}</p>
+    <div class="hero-actions enter" style="--d: 560ms">
+      <a class="btn btn-solid" href={profile.cvPath} download>Download CV</a>
+      <a class="link-underline" href="#contact">Get in touch</a>
+    </div>
+    <a class="cue enter" style="--d: 760ms" href="#content" aria-label="Scroll to content">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
+    </a>
+  </div>
+  <div class="enter" style="--d: 900ms">
+    <DeskScene />
+  </div>
+</header>

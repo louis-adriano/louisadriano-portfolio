@@ -1,0 +1,29 @@
+---
+// src/pages/404.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found | Louis Adriano" noindex>
+  <main id="content" class="notfound">
+    <p class="hero-greeting">Oops</p>
+    <h1 class="hero-name">Page not found</h1>
+    <p class="hero-lede">That page doesn't exist.</p>
+    <a class="btn btn-solid" href="/">Back to the desk</a>
+  </main>
+</Layout>
+
+<style>
+  .notfound {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(var(--cream), var(--oat));
+  }
+  .notfound :global(.hero-name) {
+    font-size: clamp(40px, 9vw, 72px);
+  }
+</style>
