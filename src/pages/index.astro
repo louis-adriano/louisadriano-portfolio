@@ -1,0 +1,91 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import { profile } from '../data/profile';
+import { sections } from '../data/sections';
+import { shown } from '../data/types';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
+import { projects } from '../data/projects';
+import { skills } from '../data/skills';
+
+const experienceItems = shown(experience);
+const educationItems = shown(education);
+const projectItems = shown(projects);
+const skillItems = shown(skills);
+
+const showAbout = sections.about.visible && profile.about.length > 0;
+const showExperience = sections.experience.visible && experienceItems.length > 0;
+const showEducation = sections.education.visible && educationItems.length > 0;
+const showProjects = sections.projects.visible && projectItems.length > 0;
+const showSkills = sections.skills.visible && skillItems.length > 0;
+---
+
+<Layout>
+  <Hero />
+  <main class="page" id="content">
+    <div class="cards">
+      {showAbout && (
+        <Card id="about" title={sections.about.title}>
+          <p class="card-text">{profile.about}</p>
+        </Card>
+      )}
+
+      {showExperience && (
+        <Card id="experience" title={sections.experience.title}>
+          {experienceItems.map((item) => (
+            <div class="item">
+              <span class="item-dates">{item.dates}</span>
+              <span class="item-title">{item.role}</span>
+              <span class="item-sub">{item.org}</span>
+            </div>
+          ))}
+        </Card>
+      )}
+
+      {showEducation && (
+        <Card id="education" title={sections.education.title}>
+          {educationItems.map((item) => (
+            <div class="item">
+              <span class="item-dates">{item.dates}</span>
+              <span class="item-title">{item.award}</span>
+              <span class="item-sub">{item.school}</span>
+            </div>
+          ))}
+        </Card>
+      )}
+
+      {showProjects && (
+        <Card id="projects" title={sections.projects.title}>
+          {projectItems.map((item) => (
+            <div class="item">
+              <span class="item-title">
+                {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a> : item.name}
+              </span>
+              <span class="item-sub">{item.summary}</span>
+            </div>
+          ))}
+        </Card>
+      )}
+
+      {showSkills && (
+        <Card id="skills" title={sections.skills.title}>
+          <ul class="pills">
+            {skillItems.map((item) => <li>{item.name}</li>)}
+          </ul>
+        </Card>
+      )}
+    </div>
+
+    <section class="contact reveal" id="contact" aria-label="Contact">
+      <div class="contact-actions">
+        <a class="btn btn-solid" href={`mailto:${profile.email}`}>Send Email</a>
+        <a class="btn btn-outline" href={profile.cvPath} download>Download CV</a>
+        <a class="btn btn-outline" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <p class="footer-line">{profile.location}</p>
+    </section>
+  </main>
+</Layout>

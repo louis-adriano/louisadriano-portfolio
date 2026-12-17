@@ -1,0 +1,15 @@
+---
+// src/components/Card.astro
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<section class="card reveal" id={id} aria-labelledby={`${id}-title`}>
+  <div class="card-body">
+    <h2 class="card-title" id={`${id}-title`}>{title}</h2>
+    <slot />
+  </div>
+</section>
