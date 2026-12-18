@@ -209,11 +209,19 @@ a {
   margin: 0 auto;
 }
 
-/* ---------- Page and cards ---------- */
+/* ---------- Accent colours (taken from the desk scene) ---------- */
+/* One palette for every section: brown on oat. (The four class names are kept so a section
+   can be given its own colour again later by changing just that line.) */
+.acc-terracotta,
+.acc-blue,
+.acc-sage,
+.acc-butter { --acc: #8a5a3b; --acc-ink: #8a5a3b; --acc-tint: #f1e6d3; --acc-line: #e6d6bd; }
+
+/* ---------- Page and cards (file folders) ---------- */
 .page {
   background: var(--oat);
   box-shadow: inset 0 14px 14px -14px rgba(58, 42, 32, 0.28);
-  padding: 34px 24px 56px;
+  padding: 58px 24px 6px;
 }
 
 .cards {
@@ -224,49 +232,87 @@ a {
 
 .card {
   counter-increment: n;
-  display: grid;
-  grid-template-columns: 54px 1fr;
-  gap: 8px;
-  padding: 26px 28px 28px;
-  margin-bottom: 16px;
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px -14px rgba(58, 42, 32, 0.28);
+  position: relative;
+  margin: 0 0 58px;
+  padding-top: 34px; /* room for the tab */
   scroll-margin-top: 24px;
 }
-.card::before {
-  content: '0' counter(n);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 20px;
-  color: var(--accent);
-  padding-top: 6px;
+/* second sheet peeking out behind the folder */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 40px -6px -8px 6px;
+  background: #ead8bb;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  transform: rotate(1.1deg);
+  z-index: 0;
 }
-
+.card-tab {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  height: 35px;
+  padding: 0 26px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #a3714a; /* desk-front brown */
+  color: var(--card);
+  border: 1px solid #a3714a;
+  border-bottom: 0;
+  border-radius: 12px 14px 0 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+.card-num {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #ecd9bf;
+}
+.card-num::before {
+  content: counter(n, decimal-leading-zero);
+}
 .card-title {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 1.1;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.card-text {
+  font-weight: 400;
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1;
+}
+.card-body {
+  position: relative;
+  z-index: 1;
+  padding: 28px 28px 26px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 0 8px 8px 8px;
+  box-shadow: 0 10px 26px -16px rgba(58, 42, 32, 0.4);
 }
 
-.item {
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
+/* About */
+.about-text {
+  font-size: 18.5px;
+  line-height: 1.65;
 }
-.card-title + .item {
+
+/* Rows: Experience, Education, Projects, Skills */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 12px 0;
+  border-top: 1px dashed #dccbb0;
+}
+.row:first-child {
   border-top: 0;
   padding-top: 0;
+}
+.row:last-child {
+  padding-bottom: 0;
 }
 .item-title {
   display: block;
@@ -274,17 +320,28 @@ a {
   font-size: 17px;
 }
 .item-sub {
+  display: block;
   font-size: 15px;
   color: var(--muted);
 }
-.item-dates {
-  float: right;
-  padding-top: 5px;
+.row-dates {
   font-family: var(--font-ui);
   font-size: 11.5px;
   color: var(--muted);
 }
 
+/* Skills */
+.skill-row {
+  display: block;
+}
+.skill-group-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 9px;
+}
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -296,19 +353,18 @@ a {
 .pills li {
   font-size: 14px;
   line-height: 1.5;
-  padding: 4px 13px;
+  padding: 3px 12px;
   border-radius: 999px;
   background: var(--oat);
   border: 1px solid var(--pill-border);
 }
 
 /* ---------- Closing row ---------- */
-.contact {
-  max-width: 640px;
-  margin: 0 auto;
-  padding-top: 22px;
+.site-footer {
+  background: #a3714a; /* desk-front brown, bookends the page */
+  padding: 56px 24px 52px;
   text-align: center;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 0;
 }
 .contact-actions {
   display: flex;
@@ -316,11 +372,42 @@ a {
   gap: 18px;
   justify-content: center;
 }
+.site-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 24px 12px 20px;
+  border-color: var(--card);
+  color: var(--card);
+}
+.btn-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-footer .btn-solid {
+  background: var(--card);
+  color: #8a5a3b;
+}
+.site-footer .btn-outline:hover {
+  background: rgba(251, 246, 236, 0.14);
+}
+.site-footer .btn:hover {
+  box-shadow: 0 8px 18px -10px rgba(40, 24, 14, 0.6);
+}
+.site-footer :focus-visible {
+  outline-color: var(--card);
+}
 .footer-line {
   font-family: var(--font-ui);
   font-size: 12px;
-  color: var(--muted);
-  margin-top: 20px;
+  color: #ecd9bf;
+  margin-top: 22px;
 }
 
 /* ---------- Motion ---------- */
@@ -359,8 +446,10 @@ a {
   .hero-name { font-size: 46px; }
   .hero-lede { font-size: 17px; }
   .desk { margin: 22px -18px 0; }
-  .page { padding: 22px 14px 40px; }
-  .card { grid-template-columns: 38px 1fr; padding: 22px 18px 24px; }
-  .card-title { font-size: 24px; }
+  .page { padding: 46px 14px 6px; }
+  .site-footer { padding: 44px 18px 40px; }
+  .card { margin-bottom: 46px; }
+  .card-body { padding: 22px 18px 20px; }
+  .about-text { font-size: 17.5px; }
   .contact-actions { gap: 12px; }
 }
