@@ -222,11 +222,12 @@ a {
   background: var(--oat);
   box-shadow: inset 0 14px 14px -14px rgba(58, 42, 32, 0.28);
   padding: 58px 24px 6px;
+  overflow-x: clip;
 }
 
 .cards {
   counter-reset: n;
-  max-width: 640px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
@@ -237,6 +238,26 @@ a {
   padding-top: 34px; /* room for the tab */
   scroll-margin-top: 24px;
 }
+/* big pale numeral in the margin, alternating sides; only when the margins are wide enough */
+.card::before {
+  display: none;
+  content: counter(n, decimal-leading-zero) / '';
+  position: absolute;
+  top: -6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 150px;
+  line-height: 1;
+  color: #e5d3b6;
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 1180px) {
+  .card::before { display: block; }
+  .card:nth-child(odd)::before { right: calc(100% + 22px); }
+  .card:nth-child(even)::before { left: calc(100% + 22px); }
+}
+
 /* second sheet peeking out behind the folder */
 .card::after {
   content: '';

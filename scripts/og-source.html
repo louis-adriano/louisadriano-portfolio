@@ -1,19 +1,21 @@
 <!doctype html>
 <!-- scripts/og-source.html
-     Source for public/og.png (1200x630). To regenerate: open this file in a browser at 1200x630
-     (fonts load from node_modules after npm install) and save a screenshot as public/og.png. -->
+     Source for public/og.png (1200x630), the link-preview card. To regenerate: open this file in a browser
+     at 1200x630 (fonts load from node_modules after npm install) and save a screenshot as public/og.png. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;src:url("../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2")}
-@font-face{font-family:"Pinyon Script";font-weight:400;src:url("../node_modules/@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2")}
 @font-face{font-family:"DM Sans";font-weight:500;src:url("../node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2")}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:linear-gradient(#f6efe4,#f1e6d3);color:#3a2a20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
-.g{font-family:"Pinyon Script",cursive;font-size:64px;color:#8a5a3b;line-height:1.1}
-.n{font-family:"Playfair Display",serif;font-style:italic;font-size:128px;line-height:1.05}
-.r{font-family:"DM Sans",sans-serif;font-weight:500;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:#8a5a3b;margin-top:18px}
-.d1{position:absolute;left:0;right:0;bottom:44px;height:30px;background:#c79b6d}
-.d2{position:absolute;left:0;right:0;bottom:0;height:44px;background:#a3714a}
+body{width:1200px;height:630px;background:#f6efe4;color:#3a2a20;position:relative;overflow:hidden}
+.logo{position:absolute;left:72px;top:72px;width:96px;height:96px}
+.n{position:absolute;left:72px;top:218px;font:italic 400 142px/1.05 "Playfair Display",serif;white-space:nowrap}
+.r{position:absolute;left:72px;top:396px;font:italic 400 48px/1.2 "Playfair Display",serif;color:#8a5a3b;white-space:nowrap}
+.rule{position:absolute;left:72px;top:482px;width:64px;height:3px;background:#a3714a}
+.m{position:absolute;left:72px;top:512px;font:500 22px "DM Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a7566}
 </style></head><body>
-<div class="g">Hello, I'm</div><div class="n">Louis Adriano</div><div class="r">IT Support &amp; Technical Operations</div>
-<div class="d1"></div><div class="d2"></div>
+<div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#6b4530"/><path fill="#f6efe4" d="M144.9 345.2Q142.5 353.0 143.8 357.0Q145.2 360.9 149.5 360.9Q153.6 360.9 158.4 355.8Q163.3 350.7 168.8 335.8L173.5 322.7H179.0L171.7 344.0Q167.6 355.7 161.5 362.2Q155.4 368.8 148.4 371.4Q141.4 374.1 134.1 374.1Q124.7 374.1 119.2 370.6Q113.6 367.1 111.6 360.9Q109.5 354.8 110.1 346.8Q110.7 338.7 113.6 329.4L160.0 175.3Q163.0 165.4 159.5 160.7Q156.0 156.0 141.7 156.0L143.7 149.9Q162.7 149.6 177.6 146.5Q192.4 143.5 206.2 137.9Z M308.3 219.4Q318.8 219.1 328.0 218.2Q337.2 217.3 345.7 215.3L308.0 344.9Q306.9 348.4 306.4 352.0Q306.0 355.7 307.0 358.2Q308.0 360.6 311.8 360.6Q316.5 360.6 321.4 355.7Q326.4 350.7 331.7 335.5L336.0 322.4H341.6L334.3 343.7Q330.2 355.7 324.1 362.2Q317.9 368.8 311.1 371.4Q304.2 374.1 297.5 374.1Q283.5 374.1 277.7 365.3Q273.9 358.9 274.7 349.5Q275.6 340.2 278.5 329.4L279.7 325.0Q274.5 337.6 268.9 346.3Q259.3 361.2 248.9 367.6Q238.6 374.1 227.5 374.1Q211.7 374.1 204.1 364.3Q196.5 354.5 196.5 338.2Q196.5 323.0 201.5 306.2Q206.4 289.4 215.3 273.2Q224.3 257.0 235.6 244.0Q247.0 231.0 259.9 223.2Q272.7 215.3 285.5 215.3Q295.5 215.3 300.7 223.5Q303.6 228.1 304.2 234.8ZM242.6 360.6Q247.9 360.6 254.6 354.4Q261.3 348.1 268.3 336.7Q275.3 325.3 281.7 309.6Q288.2 293.8 292.8 275.1L292.0 280.1L300.4 248.3Q301.9 237.8 299.3 231.3Q296.1 224.3 289.0 224.3Q282.3 224.3 274.9 231.3Q267.4 238.3 260.2 250.3Q252.9 262.3 246.9 277.5Q240.9 292.6 237.4 309.0Q233.9 325.3 233.9 340.8Q233.9 351.6 236.1 356.1Q238.3 360.6 242.6 360.6Z M357.9 357.4Q357.9 346.6 365.7 339.0Q373.4 331.4 383.9 331.4Q392.4 331.4 397.2 336.1Q402.0 340.8 402.0 348.7Q402.0 355.4 398.5 361.1Q395.0 366.8 389.0 370.4Q383.0 374.1 375.7 374.1Q367.6 374.1 362.7 369.5Q357.9 365.0 357.9 357.4Z"/></svg></div>
+<div class="n">Louis Adriano</div>
+<div class="r">IT Support &amp; Technical Operations</div>
+<div class="rule"></div>
+<div class="m">Sydney, NSW &nbsp;&middot;&nbsp; louisadriano.com</div>
 </body></html>
