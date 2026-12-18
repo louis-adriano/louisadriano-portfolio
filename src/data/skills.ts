@@ -1,14 +1,14 @@
 // src/data/skills.ts
 import type { SkillItem } from './types';
 
-// TODO(content): confirm the list. The order here is the order on the page.
+// TODO(content): confirm the list and the groups. The order here is the order on the page.
 export const skills: SkillItem[] = [
-  { name: 'Troubleshooting' },
-  { name: 'Windows OS' },
-  { name: 'Microsoft 365' },
-  { name: 'Jira' },
-  { name: 'ITSM' },
-  { name: 'Python' },
-  { name: 'SQL' },
-  { name: 'React' },
+  { name: 'Troubleshooting', group: 'Support & ITSM' },
+  { name: 'ITSM', group: 'Support & ITSM' },
+  { name: 'Jira', group: 'Support & ITSM' },
+  { name: 'Windows OS', group: 'Systems' },
+  { name: 'Microsoft 365', group: 'Systems' },
+  { name: 'Python', group: 'Scripting & dev' },
+  { name: 'SQL', group: 'Scripting & dev' },
+  { name: 'React', group: 'Scripting & dev' },
 ];

@@ -8,8 +8,11 @@ const { id, title } = Astro.props;
 ---
 
 <section class="card reveal" id={id} aria-labelledby={`${id}-title`}>
-  <div class="card-body">
+  <div class="card-tab">
+    <span class="card-num" aria-hidden="true"></span>
     <h2 class="card-title" id={`${id}-title`}>{title}</h2>
+  </div>
+  <div class="card-body">
     <slot />
   </div>
 </section>

@@ -24,6 +24,8 @@ export interface ProjectItem extends Visible {
 
 export interface SkillItem extends Visible {
   name: string;
+  /** Optional group label, e.g. 'Support & ITSM'. If no skill has a group, skills show as one list of pills. */
+  group?: string;
 }
 
 /** Return only the items that should be shown, keeping array order. */
